@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EGP ATM Machine</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 20px;
+        color: #334155;
+      }
+
+      .atm-container {
+        width: 100%;
+        max-width: 750px;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1e3a8a;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      /* Account Profile Banner Section */
+      .profile-card {
+        background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .profile-info .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.75;
+        margin-bottom: 4px;
+      }
+
+      .profile-info .name {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .profile-info .acc-number {
+        font-size: 13px;
+        opacity: 0.85;
+        margin-top: 2px;
+      }
+
+      .balance-display {
+        text-align: right;
+      }
+
+      .balance-display .balance-amount {
+        font-size: 26px;
+        font-weight: 700;
+        color: #4ade80;
+      }
+
+      /* Input Styling */
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      input:focus {
+        border-color: #3b82f6;
+      }
+
+      /* Modernized Buttons Layout */
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 25px;
+      }
+
+      button {
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      button svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        filter: brightness(95%);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .btn-balance {
+        background: #475569;
+      }
+      .btn-deposit {
+        background: #16a34a;
+      }
+      .btn-withdraw {
+        background: #dc2626;
+      }
+
+      /* Status Terminal Message */
+      #message {
+        padding: 14px 16px;
+        background: #f8fafc;
+        border-left: 5px solid #3b82f6;
+        border-radius: 6px;
+        font-weight: 500;
+        color: #475569;
+        font-size: 14.5px;
+        margin-bottom: 30px;
+      }
+
+      h3 {
+        margin-bottom: 12px;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* Audit Log Table Modernization */
+      .table-responsive {
+        overflow-x: auto;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        text-align: left;
+      }
+
+      table th {
+        background: #f1f5f9;
+        color: #475569;
+        font-weight: 600;
+        padding: 12px 16px;
+        border-bottom: 2px solid #e2e8f0;
+      }
+
+      table td {
+        border-bottom: 1px solid #edf2f7;
+        padding: 12px 16px;
+        color: #64748b;
+      }
+
+      table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      table tbody tr:nth-child(even) {
+        background: #f8fafc;
+      }
+
+      @media (max-width: 580px) {
+        .profile-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+        .balance-display {
+          text-align: left;
+        }
+        .buttons {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="atm-container">
+      <h2>Secure EGP ATM</h2>
+
+      <div class="profile-card">
+        <div class="profile-info">
+          <div class="label">Account Holder</div>
+          <div class="name">Juan Dela Cruz</div>
+          <div class="acc-number">Acc No: **** 8842</div>
+        </div>
+        <div class="balance-display">
+          <div class="label">Available Balance</div>
+          <div class="balance-amount" id="balance">₱0.00</div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="amount" placeholder="Enter Amount (₱)" />
+      </div>
+
+      <div class="buttons">
+        <button class="btn-balance" onclick="checkBalance()">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+          </svg>
+          Inquiry
+        </button>
+        <button class="btn-deposit" onclick="deposit()">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+          </svg>
+          Deposit
+        </button>
+        <button class="btn-withdraw" onclick="withdraw()">
+          <svg viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z" /></svg>
+          Withdraw
+        </button>
+      </div>
+
+      <div id="message">
+        Welcome back, Juan! Please select a transaction above.
+      </div>
+
+      <h3>Transaction History</h3>
+      <div class="table-responsive">
+        <table id="logTable">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Date & Time</th>
+              <th>Transaction</th>
+              <th>Amount</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      let balance = 0;
+      let transactionLog = [];
+
+      function checkBalance() {
+        showMessage(`Your current balance is ₱${balance.toFixed(2)}`);
+        addTransaction("Balance Inquiry", 0);
+      }
+
+      function deposit() {
+        let amount = getAmount();
+        if (isNaN(amount) || amount <= 0) {
+          showMessage("Please enter a valid deposit amount.");
+          return;
+        }
+        balance += amount;
+        updateBalance();
+        showMessage(`Successfully deposited ₱${amount.toFixed(2)}.`);
+        addTransaction("Deposit", amount);
+        clearInput();
+      }
+
+      function withdraw() {
+        let amount = getAmount();
+        if (isNaN(amount) || amount <= 0) {
+          showMessage("Please enter a valid withdrawal amount.");
+          return;
+        }
+        if (amount > balance) {
+          showMessage("Transaction declined: Insufficient funds.");
+          return;
+        }
+        balance -= amount;
+        updateBalance();
+        showMessage(`Successfully withdrew ₱${amount.toFixed(2)}.`);
+        addTransaction("Withdraw", amount);
+        clearInput();
+      }
+
+      function getAmount() {
+        return parseFloat(document.getElementById("amount").value);
+      }
+
+      function updateBalance() {
+        document.getElementById("balance").innerHTML = `₱${balance.toFixed(2)}`;
+      }
+
+      function showMessage(message) {
+        document.getElementById("message").innerHTML = message;
+      }
+
+      function clearInput() {
+        document.getElementById("amount").value = "";
+      }
+
+      function addTransaction(type, amount) {
+        transactionLog.push({
+          datetime: new Date().toLocaleString(),
+          transaction: type,
+          amount: amount,
+          balance: balance,
+        });
+        updateLogTable();
+      }
+
+      function updateLogTable() {
+        let tbody = document.querySelector("#logTable tbody");
+        tbody.innerHTML = "";
+
+        transactionLog.forEach(function (item, index) {
+          tbody.innerHTML += `
+            <tr>
+                <td><strong>${index + 1}</strong></td>
+                <td>${item.datetime}</td>
+                <td>${item.transaction}</td>
+                <td style="color: ${item.transaction === "Deposit" ? "#16a34a" : item.transaction === "Withdraw" ? "#dc2626" : "#475569"}">
+                    ${item.amount > 0 ? "₱" + item.amount.toFixed(2) : "-"}
+                </td>
+                <td><strong>₱${item.balance.toFixed(2)}</strong></td>
+            </tr>
+            `;
+        });
+      }
+    </script>
+  </body>
+</html>
